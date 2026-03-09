@@ -1,4 +1,9 @@
 flask
+<<<<<<< HEAD
 ollama
 python-dotenv
 pytest
+=======
+google-generativeai
+python-dotenv
+>>>>>>> 123954ae025f9cc16633fe3d4b756db2bc86266e
