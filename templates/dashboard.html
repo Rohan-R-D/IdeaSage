@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">System Overview</div>
+            <div class="card-body">
+                <p>Welcome to SmartSage Dashboard. Quick stats and recent activity below.</p>
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded">Total Projects<br><strong>{{ stats.total_projects }}</strong></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded">Saved to Kanban<br><strong>{{ stats.kanban_saved }}</strong></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded">Completed Tasks<br><strong>{{ stats.completed_tasks }}</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Recent Project Searches</div>
+            <div class="card-body">
+                {% if stats.recent_searches %}
+                    <ul class="list-group">
+                        {% for s in stats.recent_searches %}
+                            <li class="list-group-item">{{ s.timestamp }} — {{ s.domain }} ({{ s.skills }})</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No recent searches yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4" id="kanban">
+        <div class="card">
+            <div class="card-header">Kanban Snapshot</div>
+            <div class="card-body">
+                <p class="small">Visit your <a href="/profile">Profile</a> to manage the full Kanban board.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header">Profile</div>
+            <div class="card-body">
+                {% if user %}
+                    <h5>{{ user.name }}</h5>
+                    <p class="mb-1"><strong>Email:</strong> {{ user.email }}</p>
+                    <p class="mb-1"><strong>Phone:</strong> {{ user.phone or '—' }}</p>
+                    <p class="mb-1"><strong>Level:</strong> {{ user.level or '—' }}</p>
+                    <p class="mb-1"><strong>Domain:</strong> {{ user.domain or '—' }}</p>
+                {% else %}
+                    <p class="text-muted">No profile found.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Add Task</div>
+            <div class="card-body">
+                <form method="POST" action="/profile">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" name="task_name" placeholder="New task name">
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-primary">Add to Kanban</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">Kanban Board</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>To Do</h6>
+                        <ul class="list-group">
+                            {% for t in tasks_grouped.todo %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>{{ t.task_name }}</div>
+                                <form method="POST" action="/update-task" class="d-flex">
+                                    <input type="hidden" name="task_id" value="{{ t.id }}">
+                                    <select name="status" class="form-select form-select-sm me-2">
+                                        <option value="todo" selected>To Do</option>
+                                        <option value="progress">In Progress</option>
+                                        <option value="done">Done</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary">Update</button>
+                                </form>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>In Progress</h6>
+                        <ul class="list-group">
+                            {% for t in tasks_grouped.progress %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>{{ t.task_name }}</div>
+                                <form method="POST" action="/update-task" class="d-flex">
+                                    <input type="hidden" name="task_id" value="{{ t.id }}">
+                                    <select name="status" class="form-select form-select-sm me-2">
+                                        <option value="todo">To Do</option>
+                                        <option value="progress" selected>In Progress</option>
+                                        <option value="done">Done</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary">Update</button>
+                                </form>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Completed</h6>
+                        <ul class="list-group">
+                            {% for t in tasks_grouped.done %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>{{ t.task_name }}</div>
+                                <form method="POST" action="/update-task" class="d-flex">
+                                    <input type="hidden" name="task_id" value="{{ t.id }}">
+                                    <select name="status" class="form-select form-select-sm me-2">
+                                        <option value="todo">To Do</option>
+                                        <option value="progress">In Progress</option>
+                                        <option value="done" selected>Done</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-primary">Update</button>
+                                </form>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

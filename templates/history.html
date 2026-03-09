@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-center mb-4">Project History</h2>
+
+<div class="row justify-content-center mb-4">
+    <div class="col-md-6">
+        <form action="/history" method="POST" class="d-flex">
+            <input class="form-control me-2" type="email" name="email" placeholder="Enter your email to view history" required>
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </div>
+</div>
+
+{% if history_items %}
+    <div class="accordion" id="historyAccordion">
+        {% for item in history_items %}
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading{{ item.id }}">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ item.id }}" aria-expanded="false" aria-controls="collapse{{ item.id }}">
+                    {{ item.timestamp }} - {{ item.domain }} ({{ item.skills }})
+                </button>
+            </h2>
+            <div id="collapse{{ item.id }}" class="accordion-collapse collapse" aria-labelledby="heading{{ item.id }}" data-bs-parent="#historyAccordion">
+                <div class="accordion-body">
+                    <pre style="white-space: pre-wrap;">{{ item.generated_output }}</pre>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% elif request.method == 'POST' %}
+    <div class="alert alert-info text-center">No history found for this email.</div>
+{% endif %}
+
+{% endblock %}

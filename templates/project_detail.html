@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 offset-lg-1">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-2">{{ project.title or 'Project Detail' }}</h3>
+                <p class="text-muted mb-0">{{ project.summary }}</p>
+            </div>
+            <div class="card-body">
+                <!-- Tags -->
+                {% if project.tags %}
+                <div class="mb-4">
+                    <h6>Tags</h6>
+                    <div>
+                        {% for tag in project.tags %}
+                            <span class="badge bg-light text-dark me-2 mb-2">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Technologies Required -->
+                {% if project.sections and project.sections.technologies_required %}
+                <div class="mb-4">
+                    <h5>Technologies Required</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% if project.sections.technologies_required.machine_learning %}
+                            <div class="mb-3">
+                                <strong>🤖 Machine Learning</strong>
+                                <p class="text-muted">{{ project.sections.technologies_required.machine_learning }}</p>
+                            </div>
+                            {% endif %}
+                            {% if project.sections.technologies_required.database %}
+                            <div class="mb-3">
+                                <strong>💾 Database</strong>
+                                <p class="text-muted">{{ project.sections.technologies_required.database }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            {% if project.sections.technologies_required.cloud %}
+                            <div class="mb-3">
+                                <strong>☁️ Cloud</strong>
+                                <p class="text-muted">{{ project.sections.technologies_required.cloud }}</p>
+                            </div>
+                            {% endif %}
+                            {% if project.sections.technologies_required.frontend %}
+                            <div class="mb-3">
+                                <strong>🎨 Frontend</strong>
+                                <p class="text-muted">{{ project.sections.technologies_required.frontend }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <hr>
+
+                <!-- Architecture Overview -->
+                {% if project.sections and project.sections.architecture_overview %}
+                <div class="mb-4">
+                    <h5>Architecture Overview</h5>
+                    {% if project.sections.architecture_overview.core_logic %}
+                    <div class="mb-3">
+                        <h6>Core Logic</h6>
+                        <p>{{ project.sections.architecture_overview.core_logic }}</p>
+                    </div>
+                    {% endif %}
+                    {% if project.sections.architecture_overview.system_flow %}
+                    <div class="mb-3">
+                        <h6>System Flow</h6>
+                        <ol class="ps-3">
+                            {% for step in project.sections.architecture_overview.system_flow %}
+                                <li class="mb-2">{{ step }}</li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <hr>
+
+                <!-- Implementation Roadmap -->
+                {% if project.sections and project.sections.implementation_roadmap %}
+                <div class="mb-4">
+                    <h5>Implementation Roadmap</h5>
+                    <div class="accordion" id="roadmapAccordion">
+                        {% for item in project.sections.implementation_roadmap %}
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading{{ item.step }}">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#collapse{{ item.step }}" aria-expanded="{% if loop.first %}true{% else %}false{% endif %}">
+                                    <strong>Step {{ item.step }}:</strong>&nbsp;{{ item.title }}
+                                </button>
+                            </h2>
+                            <div id="collapse{{ item.step }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" 
+                                 aria-labelledby="heading{{ item.step }}" data-bs-parent="#roadmapAccordion">
+                                <div class="accordion-body">
+                                    {{ item.description }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <hr>
+
+                <!-- Learning Resources -->
+                {% if project.sections and project.sections.resources %}
+                <div class="mb-4">
+                    <h5>Learning Resources</h5>
+                    <div class="row">
+                        {% if project.sections.resources.youtube %}
+                        <div class="col-md-6 mb-3">
+                            <h6>📺 YouTube Tutorials</h6>
+                            <ul class="small">
+                                {% for item in project.sections.resources.youtube %}
+                                    <li>{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        
+                        {% if project.sections.resources.courses %}
+                        <div class="col-md-6 mb-3">
+                            <h6>🎓 Online Courses</h6>
+                            <ul class="small">
+                                {% for item in project.sections.resources.courses %}
+                                    <li>{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        
+                        {% if project.sections.resources.documentation %}
+                        <div class="col-md-6 mb-3">
+                            <h6>📖 Documentation</h6>
+                            <ul class="small">
+                                {% for item in project.sections.resources.documentation %}
+                                    <li>{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        
+                        {% if project.sections.resources.github_repos %}
+                        <div class="col-md-6 mb-3">
+                            <h6>🔗 GitHub Repositories</h6>
+                            <ul class="small">
+                                {% for item in project.sections.resources.github_repos %}
+                                    <li>{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        
+                        {% if project.sections.resources.articles %}
+                        <div class="col-md-6 mb-3">
+                            <h6>📝 Articles</h6>
+                            <ul class="small">
+                                {% for item in project.sections.resources.articles %}
+                                    <li>{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="text-center mb-4">
+            <a href="/generate" class="btn btn-secondary">Generate Another Project</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
