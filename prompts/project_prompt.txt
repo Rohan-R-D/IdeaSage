@@ -1,0 +1,42 @@
+Act as a senior industry mentor and academic project evaluator.
+Based on the student profile below, generate 3 unique academic project ideas.
+
+Ensure:
+1. Projects match the student’s skills and time
+2. Avoid common topics like Library Management, Chat App, etc.
+3. Adjust difficulty based on experience level
+
+Student Profile:
+Name: {name}
+Level: {level}
+Project Type: {ptype}
+Domain: {domain}
+Skills: {skills}
+Experience: {experience}
+Time Available: {time}
+Team Size: {team}
+Goal: {goal}
+
+For each project provide the output in JSON format with the following structure:
+[
+  {{
+    "title": "Project Title",
+    "problem_statement": "Problem Statement",
+    "uniqueness": "Why this project is unique",
+    "tech_stack": "Tech Stack",
+    "dataset_api": "Dataset/API suggestions",
+    "feasibility_analysis": "Feasibility Analysis",
+    "use_case": "Real-world Use Case",
+    "future_scope": "Future Scope",
+    "scores": {{
+      "uniqueness": 0-10,
+      "feasibility": 0-10,
+      "difficulty": 0-10,
+      "industry_relevance": 0-10,
+      "resume_impact": 0-10
+    }}
+  }},
+  ...
+]
+
+Do not include any markdown formatting like ```json ... ```, just return the raw JSON string.

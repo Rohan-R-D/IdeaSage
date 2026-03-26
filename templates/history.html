@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - SmartSage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">SmartSage</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link active" href="/history">History</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Project History</h2>
+        
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <form action="/history" method="POST" class="d-flex">
+                    <input class="form-control me-2" type="email" name="email" placeholder="Enter your email to view history" required>
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+
+        {% if history_items %}
+            <div class="accordion" id="historyAccordion">
+                {% for item in history_items %}
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="heading{{ item.id }}">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ item.id }}" aria-expanded="false" aria-controls="collapse{{ item.id }}">
+                            {{ item.timestamp }} - {{ item.domain }} ({{ item.skills }})
+                        </button>
+                    </h2>
+                    <div id="collapse{{ item.id }}" class="accordion-collapse collapse" aria-labelledby="heading{{ item.id }}" data-bs-parent="#historyAccordion">
+                        <div class="accordion-body">
+                            <!-- This assumes generated_output is JSON string of projects. 
+                                 For a cleaner history view, we might want to parse this in the backend 
+                                 and pass a structured object, but for now we'll display raw text or basic format. -->
+                            <pre style="white-space: pre-wrap;">{{ item.generated_output }}</pre>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% elif request.method == 'POST' %}
+            <div class="alert alert-info text-center">
+                No history found for this email.
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
