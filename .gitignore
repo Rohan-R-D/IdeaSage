@@ -1,0 +1,34 @@
+# Environments
+.env*
+.venv/
+venv/
+ENV/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+backend/venv/
+
+# Node / Frontend
+node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Database
+backend/smartsage.db
+backend/test.db
+*.sqlite3
+
+# Logs
+*.log
+backend/server.log
+backend/gemini_diag.txt
+
+# OS
+.DS_Store
+Thumbs.db
